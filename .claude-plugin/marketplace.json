@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ui-motion-craft",
+  "owner": { "name": "ui-motion-craft contributors" },
+  "description": "The ui-motion-craft skill for Claude Code.",
+  "plugins": [
+    {
+      "name": "ui-motion-craft",
+      "source": "./",
+      "description": "Distinctive, accessible web UI with purposeful motion.",
+      "category": "design"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "ui-motion-craft",
+  "description": "Design and build distinctive, accessible web interfaces with purposeful motion: layout, type, colour, UI states, CSS and JS animation, scroll effects, View Transitions, Motion, GSAP, three.js, reduced motion and right-to-left layouts.",
+  "author": {
+    "name": "ui-motion-craft contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ui",
+    "ux",
+    "design",
+    "motion",
+    "animation",
+    "accessibility",
+    "rtl",
+    "three.js"
+  ]
+}

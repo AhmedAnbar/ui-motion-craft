@@ -1,0 +1,98 @@
+/* ui-motion-craft starter tokens.
+   Copy into the project and adapt the values to the design plan. Keep the names.
+   The recipes in references/motion-recipes.md depend on --motion, --dir and the motion tokens. */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---------- Type ----------
+     Fluid steps: rem-based clamp() with max <= 2.5 x min, so text still doubles at 200% zoom
+     (browser zoom does not scale vw; see references/design-foundations.md section 1).
+     Replace the families with the plan's choices; these are only fallbacks. */
+  --font-display: ui-serif, Georgia, serif;
+  --font-body: system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.94rem);
+  --step-0:  clamp(1rem, 0.96rem + 0.2vw, 1.13rem);      /* body: never below 1rem */
+  --step-1:  clamp(1.2rem, 1.1rem + 0.45vw, 1.5rem);
+  --step-2:  clamp(1.44rem, 1.25rem + 0.9vw, 2rem);
+  --step-3:  clamp(1.73rem, 1.4rem + 1.6vw, 2.8rem);
+  --step-4:  clamp(2.07rem, 1.5rem + 2.8vw, 4.2rem);
+  --step-5:  clamp(2.5rem, 1.6rem + 4.5vw, 6rem);
+
+  --leading-tight: 1.1;
+  --leading-body: 1.55;
+  --measure: 68ch;
+
+  /* ---------- Space (4-based) ---------- */
+  --space-1: 0.25rem;  /*  4px */
+  --space-2: 0.5rem;   /*  8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.5rem;   /* 24px */
+  --space-6: 2rem;     /* 32px */
+  --space-7: 3rem;     /* 48px */
+  --space-8: 4rem;     /* 64px */
+  --space-9: 6rem;     /* 96px */
+
+  /* ---------- Shape ----------
+     Radius should follow hierarchy: small for controls, larger for surfaces. */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* ---------- Colour (OKLCH, light | dark) ----------
+     Pick a hue and a dosage strategy first, then tune L and C.
+     Check every text/background pair against WCAG 2 ratios: L is lightness, not contrast.
+     Keep chroma inside sRGB (max chroma shrinks near white and black) or browsers will shift the colour. */
+  --hue: 250;
+  --surface:      light-dark(oklch(98.5% 0.005 var(--hue)), oklch(17% 0.01 var(--hue)));
+  --surface-2:    light-dark(oklch(95.5% 0.008 var(--hue)), oklch(22% 0.012 var(--hue)));
+  --text:         light-dark(oklch(22% 0.02 var(--hue)),    oklch(94% 0.01 var(--hue)));
+  --text-muted:   light-dark(oklch(45% 0.02 var(--hue)),    oklch(74% 0.015 var(--hue)));
+  --line:         light-dark(oklch(86% 0.01 var(--hue)),    oklch(34% 0.015 var(--hue)));  /* decorative dividers only */
+  --line-strong:  light-dark(oklch(62% 0.02 var(--hue)),    oklch(58% 0.02 var(--hue)));   /* input and control borders: 3:1 (WCAG 1.4.11) */
+  --accent:       light-dark(oklch(52% 0.14 var(--hue)),    oklch(74% 0.13 var(--hue)));
+  --accent-ink:   light-dark(oklch(99% 0 0),                oklch(18% 0.02 var(--hue)));
+  --focus-ring:   light-dark(oklch(50% 0.14 var(--hue)),    oklch(80% 0.1 var(--hue)));
+  --danger:       light-dark(oklch(52% 0.19 25),            oklch(72% 0.16 25));
+  --success:      light-dark(oklch(50% 0.13 150),           oklch(74% 0.14 150));
+
+  /* ---------- Motion ----------
+     Tiers: see references/motion-system.md section 2. */
+  --dur-press: 100ms;
+  --dur-feedback: 150ms;
+  --dur-feedback-out: 120ms;
+  --dur-state: 250ms;
+  --dur-state-exit: 200ms;
+  --dur-overlay: 300ms;
+  --dur-overlay-exit: 200ms;
+  --dur-focal: 900ms;
+  --stagger: 30ms;
+  --stagger-focal: 60ms;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --ease-focal: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Distance multiplier: distances are written as calc(var(--motion) * Npx), so they
+     collapse to 0 under reduced motion while opacity and colour feedback remain. */
+  --motion: 1;
+
+  /* Direction multiplier for horizontal motion: "forward" = toward the inline end. */
+  --dir: 1;
+}
+
+:root:dir(rtl) { --dir: -1; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion: 0; }
+}
+
+/* Browser surfaces: cheap signals that the page was designed, not assembled. */
+::selection { background: color-mix(in oklch, var(--accent) 30%, transparent); }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+html { accent-color: var(--accent); caret-color: var(--accent); }
