@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="494" viewBox="0 0 880 494" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Share of checks passed in round 5, with and without the skill. Average: 99% with, 75% without.">
+<text x="0" y="28" font-size="22" font-weight="600" fill="#191919">Share of checks passed, with and without the skill</text>
+<text x="0" y="54" font-size="14" fill="#666666">Round 5: one build per test from the same brief, scored by browser checks and separate grader agents.</text>
+<rect x="0" y="76" width="12" height="12" rx="2" fill="#257de0"/><text x="18" y="87" font-size="14" fill="#191919">With the skill</text>
+<rect x="130" y="76" width="12" height="12" rx="2" fill="#f47230"/><text x="148" y="87" font-size="14" fill="#191919">Without the skill</text>
+<line x1="230.0" y1="110" x2="230.0" y2="422" stroke="#e3e3e3" stroke-width="1"/>
+<text x="230.0" y="440" font-size="12" text-anchor="middle" fill="#666666">0%</text>
+<line x1="370.0" y1="110" x2="370.0" y2="422" stroke="#e3e3e3" stroke-width="1"/>
+<text x="370.0" y="440" font-size="12" text-anchor="middle" fill="#666666">25%</text>
+<line x1="510.0" y1="110" x2="510.0" y2="422" stroke="#e3e3e3" stroke-width="1"/>
+<text x="510.0" y="440" font-size="12" text-anchor="middle" fill="#666666">50%</text>
+<line x1="650.0" y1="110" x2="650.0" y2="422" stroke="#e3e3e3" stroke-width="1"/>
+<text x="650.0" y="440" font-size="12" text-anchor="middle" fill="#666666">75%</text>
+<line x1="790.0" y1="110" x2="790.0" y2="422" stroke="#e3e3e3" stroke-width="1"/>
+<text x="790.0" y="440" font-size="12" text-anchor="middle" fill="#666666">100%</text>
+<text x="0" y="141" font-size="14" font-weight="400" fill="#191919">Hot sauce landing page</text>
+<path d="M230 122H786.0Q790.0 122 790.0 126V132Q790.0 136 786.0 136H230Z" fill="#257de0"/>
+<text x="796.0" y="133.5" font-size="12" font-weight="400" fill="#191919">100%</text>
+<path d="M230 138H586.0Q590.0 138 590.0 142V148Q590.0 152 586.0 152H230Z" fill="#f47230"/>
+<text x="596.0" y="149.5" font-size="12" font-weight="400" fill="#191919">64%</text>
+<text x="0" y="191" font-size="14" font-weight="400" fill="#191919">Clinic dashboard (React)</text>
+<path d="M230 172H786.0Q790.0 172 790.0 176V182Q790.0 186 786.0 186H230Z" fill="#257de0"/>
+<text x="796.0" y="183.5" font-size="12" font-weight="400" fill="#191919">100%</text>
+<path d="M230 188H692.6666666666667Q696.6666666666667 188 696.6666666666667 192V198Q696.6666666666667 202 692.6666666666667 202H230Z" fill="#f47230"/>
+<text x="702.6666666666667" y="199.5" font-size="12" font-weight="400" fill="#191919">83%</text>
+<text x="0" y="241" font-size="14" font-weight="400" fill="#191919">Arabic RTL page with 3D</text>
+<path d="M230 222H786.0Q790.0 222 790.0 226V232Q790.0 236 786.0 236H230Z" fill="#257de0"/>
+<text x="796.0" y="233.5" font-size="12" font-weight="400" fill="#191919">100%</text>
+<path d="M230 238H709.6363636363636Q713.6363636363636 238 713.6363636363636 242V248Q713.6363636363636 252 709.6363636363636 252H230Z" fill="#f47230"/>
+<text x="719.6363636363636" y="249.5" font-size="12" font-weight="400" fill="#191919">86%</text>
+<text x="0" y="291" font-size="14" font-weight="400" fill="#191919">Cinematic scroll story</text>
+<path d="M230 272H786.0Q790.0 272 790.0 276V282Q790.0 286 786.0 286H230Z" fill="#257de0"/>
+<text x="796.0" y="283.5" font-size="12" font-weight="400" fill="#191919">100%</text>
+<path d="M230 288H646.0Q650.0 288 650.0 292V298Q650.0 302 646.0 302H230Z" fill="#f47230"/>
+<text x="656.0" y="299.5" font-size="12" font-weight="400" fill="#191919">75%</text>
+<text x="0" y="341" font-size="14" font-weight="400" fill="#191919">Portfolio from own photos</text>
+<path d="M230 322H760.5454545454545Q764.5454545454545 322 764.5454545454545 326V332Q764.5454545454545 336 760.5454545454545 336H230Z" fill="#257de0"/>
+<text x="770.5454545454545" y="333.5" font-size="12" font-weight="400" fill="#191919">95%</text>
+<path d="M230 338H607.8181818181818Q611.8181818181818 338 611.8181818181818 342V348Q611.8181818181818 352 607.8181818181818 352H230Z" fill="#f47230"/>
+<text x="617.8181818181818" y="349.5" font-size="12" font-weight="400" fill="#191919">68%</text>
+<line x1="0" y1="362" x2="790" y2="362" stroke="#e3e3e3" stroke-width="1"/>
+<text x="0" y="391" font-size="14" font-weight="600" fill="#191919">Average</text>
+<path d="M230 372H780.909090909091Q784.909090909091 372 784.909090909091 376V382Q784.909090909091 386 780.909090909091 386H230Z" fill="#257de0"/>
+<text x="790.909090909091" y="383.5" font-size="12" font-weight="600" fill="#191919">99%</text>
+<path d="M230 388H648.4242424242424Q652.4242424242424 388 652.4242424242424 392V398Q652.4242424242424 402 648.4242424242424 402H230Z" fill="#f47230"/>
+<text x="658.4242424242424" y="399.5" font-size="12" font-weight="600" fill="#191919">75%</text>
+<text x="0" y="488" font-size="12" fill="#666666">Builds by Claude Opus 5.5, December 2026. Small sample: treat the gap as a signal, not a guarantee.</text>
+</svg>

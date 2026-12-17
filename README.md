@@ -1,4 +1,8 @@
-# ui-motion-craft
+<p align="center">
+  <img src="docs/images/logo.svg" width="112" alt="">
+</p>
+
+<h1 align="center">ui-motion-craft</h1>
 
 A Claude skill for designing and building web interfaces that look *decided* rather than defaulted, with motion that *explains* rather than decorates. It is accessible, performant and right-to-left aware by default.
 
@@ -12,6 +16,21 @@ It covers:
 - WCAG 2.2 accessibility;
 - Core Web Vitals;
 - a static audit script that catches common motion mistakes.
+
+## What it builds
+
+Four pages Claude built with the skill during testing, each from a one-paragraph brief. The brands are made up, and every picture in these screenshots is drawn in code.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/hot-sauce.jpg" alt="Dark landing page for a small-batch hot sauce brand: three drawn bottles stand on glowing embers beside a large headline and an order button."><br><b>Hot sauce landing page.</b> Drawn bottles over a live ember bed, with a pause control visible from the first frame.</td>
+<td width="50%"><img src="docs/images/eclipse.jpg" alt="Scroll story of a total solar eclipse over the Nile at Luxor: the corona around a black Moon, a chapter card titled The corona, and a live readout of totality time left."><br><b>Cinematic scroll story.</b> Scroll drives eclipse day from noon glare to totality. With reduced motion, each chapter is one still.</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/images/clinic.jpg" alt="Light front-desk dashboard for a physiotherapy clinic: today's appointments with status badges, late and waiting alerts, and check-in buttons."><br><b>Clinic dashboard (React).</b> Live status, check-in with undo, and keyboard focus that stays put after each check-in and undo.</td>
+<td width="50%"><img src="docs/images/arabic-coffee.jpg" alt="Right-to-left Arabic landing page for a coffee subscription: a three.js coffee bag among floating beans, an Arabic headline and subscription facts."><br><b>Arabic right-to-left page with 3D.</b> A three.js coffee bag you can turn, mirrored layout and arrows, and Arabic type that keeps its letters joined.</td>
+</tr>
+</table>
 
 ## Install
 
@@ -45,6 +64,27 @@ Use one method, not both: two copies of the same skill compete.
 
 The skill triggers on requests to design, build, polish or animate a site, page, dashboard, component or 3D section.
 
+## Does it help?
+
+Each test brief was built twice by Claude Opus 5.5: once with the skill and once without it. Browser scripts then checked each page (contrast on rendered pixels, reduced motion, tap targets, layout animation, scroll hijacking), and separate grader agents made the judgement calls.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/benchmark-dark.svg">
+  <img src="docs/images/benchmark-light.svg" alt="Bar chart of checks passed in round 5. With the skill: 100% on four tests and 95% on the portfolio, 99% on average. Without the skill: between 64% and 86%, 75% on average.">
+</picture>
+
+| Test | With the skill | Without |
+|---|---|---|
+| Hot sauce landing page | 14/14 | 9/14 |
+| Clinic dashboard (React) | 18/18 | 15/18 |
+| Arabic RTL page with 3D | 22/22 | 19/22 |
+| Cinematic scroll story | 16/16 | 12/16 |
+| Portfolio from own photos | 21/22 | 15/22 |
+| **Average** | **99.1%** | **75.4%** |
+
+- **Small sample:** one build per test (round 5, December 2026), so read the gap as a signal, not a guarantee.
+- **Slower builds:** the skill renders, reviews and fixes its own work, so builds took about twice as long (47 minutes on average, against 24) for about 7% more tokens.
+
 ## What's inside
 
 ```
@@ -71,6 +111,8 @@ ui-motion-craft/
     ├── gen_image.py              detect image sources; one image via Codex or the OpenAI Image API (stdlib only; --self-test)
     └── free_photo.py             search and save openly licensed photos from Openverse, with credits (stdlib only; --self-test)
 ```
+
+`docs/images/` holds the pictures in this README; the skill does not use them.
 
 ## Sourcing
 
