@@ -128,7 +128,7 @@ def run_backend(args, d: Path, images: list[Path], prompt: str) -> str:
     if args.backend == "codex":
         reply = Path(tempfile.mkstemp(prefix="ui-review-reply-", suffix=".txt")[1])
         try:
-            cmd = ["codex", "exec", "-s", "read-only", "--skip-git-repo-check", "--ephemeral", "-C", str(d),
+            cmd = ["codex", "exec", "--ignore-user-config", "--disable", "apps", "-s", "read-only", "--skip-git-repo-check", "--ephemeral", "-C", str(d),
                    "-o", str(reply)]
             if args.model:
                 cmd += ["-m", args.model]

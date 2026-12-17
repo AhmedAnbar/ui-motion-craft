@@ -42,11 +42,19 @@ def fail(msg, code=1):
     sys.exit(code)
 
 
+MAX_BYTES = 40 * 1024 * 1024  # largest download accepted
+
+
 def fetch(url: str, timeout=60) -> bytes:
+    if urllib.parse.urlsplit(url).scheme not in ("http", "https"):  # API data is third-party: no file:// or ftp://
+        fail(f"refusing a non-web URL: {url[:120]}", 1)
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.read()
+            data = r.read(MAX_BYTES + 1)
+            if len(data) > MAX_BYTES:
+                fail(f"{urllib.parse.urlsplit(url).netloc} sent more than {MAX_BYTES // 2**20} MB", 1)
+            return data
     except urllib.error.HTTPError as e:
         if e.code == 429:
             fail("Openverse rate limit reached (anonymous: about 100 a minute, 1000 a day); wait and retry", 1)
@@ -76,12 +84,22 @@ def summary(r: dict) -> dict:
             "needs_credit": lic not in ("cc0", "pdm"), "share_alike": lic == "by-sa"}
 
 
+def _text(v, n=120) -> str:
+    """Third-party metadata: collapse control characters and newlines, cap the length."""
+    return " ".join("".join(c if c.isprintable() else " " for c in str(v or "")).split())[:n]
+
+
+def _link(v) -> str:
+    v = _text(v, 300)
+    return v if urllib.parse.urlsplit(v).scheme in ("http", "https") else ""
+
+
 def credit_line(r: dict) -> str:
     """Title, author, source and licence: what CC BY asks for, and still courteous for CC0."""
-    title = r.get("title") or "Untitled"
-    who = f" by {r['creator']}" if r.get("creator") else ""
-    lic = licence_name(r) + (f" ({r['license_url']})" if r.get("license_url") else "")
-    return f'"{title}"{who}, {lic}, source: {r.get("foreign_landing_url") or r.get("url")}'
+    title = _text(r.get("title")) or "Untitled"
+    who = f" by {_text(r['creator'], 80)}" if _text(r.get("creator")) else ""
+    lic = licence_name(r) + (f" ({_link(r['license_url'])})" if _link(r.get("license_url")) else "")
+    return f'"{title}"{who}, {lic}, source: {_link(r.get("foreign_landing_url")) or _link(r.get("url")) or "unknown"}'
 
 
 def sniff(b: bytes) -> str | None:

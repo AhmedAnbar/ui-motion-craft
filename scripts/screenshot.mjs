@@ -85,11 +85,17 @@ if (!/^https?:\/\//.test(target)) {
   if (!fs.existsSync(abs)) fail(`not found: ${abs}`);
   const root = fs.statSync(abs).isDirectory() ? abs : path.dirname(abs);
   const entry = fs.statSync(abs).isDirectory() ? 'index.html' : path.basename(abs);
+  const realRoot = fs.realpathSync(root);
   server = http.createServer((req, res) => {
     const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     const file = path.normalize(path.join(root, rel.endsWith('/') ? rel + 'index.html' : rel));
     if (!file.startsWith(root + path.sep) && file !== root) { res.writeHead(403).end(); return; }
-    fs.readFile(file, (err, buf) => {
+    // dotfiles (.env, .git), symlinks out of the folder and other Host names (DNS rebinding) are refused
+    if (req.headers.host !== `127.0.0.1:${server.address().port}` || rel.split('/').some(s => s.startsWith('.'))) { res.writeHead(403).end(); return; }
+    let real;
+    try { real = fs.realpathSync(file); } catch { res.writeHead(404).end(); return; }
+    if (!real.startsWith(realRoot + path.sep)) { res.writeHead(403).end(); return; }
+    fs.readFile(real, (err, buf) => {
       if (err) { res.writeHead(404).end(); return; }
       res.writeHead(200, { 'content-type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream' }).end(buf);
     });
