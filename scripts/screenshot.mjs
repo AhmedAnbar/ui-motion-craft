@@ -91,10 +91,11 @@ if (!/^https?:\/\//.test(target)) {
     const file = path.normalize(path.join(root, rel.endsWith('/') ? rel + 'index.html' : rel));
     if (!file.startsWith(root + path.sep) && file !== root) { res.writeHead(403).end(); return; }
     // dotfiles (.env, .git), symlinks out of the folder and other Host names (DNS rebinding) are refused
-    if (req.headers.host !== `127.0.0.1:${server.address().port}` || rel.split('/').some(s => s.startsWith('.'))) { res.writeHead(403).end(); return; }
+    if (req.headers.host !== `127.0.0.1:${server.address().port}` || /[\\\0]/.test(rel)) { res.writeHead(403).end(); return; }
     let real;
     try { real = fs.realpathSync(file); } catch { res.writeHead(404).end(); return; }
-    if (!real.startsWith(realRoot + path.sep)) { res.writeHead(403).end(); return; }
+    // checked on the file actually opened, so a symlink to .env inside the folder is refused too
+    if (!real.startsWith(realRoot + path.sep) || path.relative(realRoot, real).split(path.sep).some(s => s.startsWith('.'))) { res.writeHead(403).end(); return; }
     fs.readFile(real, (err, buf) => {
       if (err) { res.writeHead(404).end(); return; }
       res.writeHead(200, { 'content-type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream' }).end(buf);
