@@ -90,6 +90,8 @@ Motion is a layer on top of a page that already works. Build so that:
 
 Read `references/design-foundations.md` for type, colour, spacing, hierarchy, state and form guidance with numbers, and `references/direction-and-anti-slop.md` §7 for interface copy.
 
+When the user gives you material about a real person or company (a profile, CV, brief or notes), every fact on the page about them must trace to a line in it. Section labels and captions are facts too: "Founding engineer" or "Based in Lisbon since 2012" makes a claim. A plausible guess that fills a gap reads as true to visitors, and the owner may not notice it. Use a neutral label or ask instead. See `references/finish-and-review.md` §3.
+
 ### 5. Motion pass
 
 1. **Write a motion plan** (3–5 lines, in your head or in the reply):
@@ -166,7 +168,8 @@ Code that looks right in the editor often renders wrong. Before calling the work
    - `contrast.low` lists text under 4.5:1 (3:1 for large text), measured against the real pixels behind it. Fix every line.
    - `targets.under44` lists controls smaller than a comfortable 44 px touch target. Fix every one marked `belowAA` (under 24 px). Enlarge the others too, with padding or `min-block-size`, unless they are dense controls in a desktop work tool. Contact links, phone numbers and nav items on a phone are the usual misses.
    - `contrast.unmeasured` is text the check could not score: gradient-filled type, or text covered by sticky UI at every scroll stop. `contrast.unmeasuredList` names it. Check it by eye. Disabled controls and text that isn't drawn (closed `<details>`) are skipped.
-3. **Fix in bounded rounds.** Do at most three fix rounds, then report what is still off instead of looping.
+3. **Fix in bounded rounds.** A round is one pass of fixes followed by fresh renders. Stop after three rounds, even when the last one turned up more small fixes: list those in your report for the user to decide. Each extra round costs the user time and returns less, and a short open list serves them better than a fourth pass they didn't ask for.
+4. **Keep working files in the project.** Screenshots, probe scripts and notes you create go in a folder inside the project (for example `review/`), never in `/tmp` or another system temp folder. The bundled scripts manage their own temporary files. There the user can see and delete them, they survive the session, and nothing spills into shared space.
 
 ## The quality floor
 
@@ -175,6 +178,7 @@ These are the rules that hold even when the brief pushes elsewhere, because brea
 - **Readable contrast.** Text at WCAG 2.2 AA contrast: 4.5:1, or 3:1 for large text. UI boundaries and focus indicators at 3:1.
 - **Status messages are heard.** Toasts, "Saved" and result counts land in a live region that exists before the change. While a modal dialog is open, everything outside it is hidden from assistive tech, so its announcements go in a live region inside the dialog.
 - **Reachable controls.** Focus is always visible and never hidden under sticky UI. Every control works with the keyboard. Targets are at least 24×24 CSS px, aiming for 44 px on touch.
+- **Focus survives updates.** When an action removes or replaces the focused control (check in, delete, undo, close), move focus to a sensible neighbour after the update has rendered, not on a timer or animation frame. Test it: repeat the action about 20 times with the CPU slowed 4×, and focus must never fall to `<body>`. Races hide at full speed. Details in `references/accessibility.md`.
 - **Reduced motion.** Every non-essential motion has a reduced-motion path. "Reduce" removes movement (parallax, zoom, spin, large slides, smooth scroll) but keeps short fades and colour changes that carry meaning. It is not a global "kill all transitions" rule, which also deletes useful feedback.
 - **Pause controls.** Anything that moves on its own for more than 5 seconds has a visible pause control, and loops stop when off-screen. The control is visible whenever the motion runs, including at load, not inside a panel that fades in later. Make the control quiet: a small labelled button beside the thing that moves, not a headline-sized pill. Nothing flashes more than three times a second.
 - **Native scroll.** Scroll stays native. Scroll effects read the real scroll position and pin with `position: sticky`. Never block wheel or touch scrolling to drive an animation.

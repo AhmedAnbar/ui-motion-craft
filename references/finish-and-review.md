@@ -66,6 +66,7 @@ These are the self-check and also the reviewer's criteria (`assets/review-prompt
 A persuasive page needs specifics, but some specifics are claims about the real world. Treat the two kinds differently.
 
 - **Proof is never invented:** reviews, ratings, customer names or logos, sales figures, press quotes, awards. Use real, sourced ones or leave them out.
+- **Facts about a real person or company come from their material.** Roles, clients, dates, places, team size, years of experience: each one traces to a line in the profile, brief or notes the user gave you. Labels, captions and section names count. If the layout wants a fact the material lacks, use a neutral label or ask; don't fill the gap with a plausible guess.
 - **Owner facts get realistic placeholders:** price, sizes, shipping terms, dates, batch numbers, opening hours. Leaving them out makes the page weaker, and the owner will replace them anyway.
   - Design around a realistic value.
   - Mark each one in the markup, for example `data-placeholder="price"`.
